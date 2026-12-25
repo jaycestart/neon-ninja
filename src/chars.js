@@ -3,6 +3,8 @@ import * as THREE from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {clone as skClone} from 'three/addons/utils/SkeletonUtils.js';
 export const LIB={clips:{}};
+// 어떤 재질이든 깨진 값(NaN·무한대)이 화면에 남아 점처럼 깜빡이지 않게 마지막에 자른다
+THREE.ShaderChunk.opaque_fragment+='\ngl_FragColor=clamp(gl_FragColor,0.,60.);\n#ifdef CAP\n{float cd=1./gl_FragCoord.w,cm=max(max(gl_FragColor.r,gl_FragColor.g),gl_FragColor.b),ck=mix(.26,8.,(CAP==2?smoothstep(1.5,5.,cd):pow(smoothstep(2.5,17.,cd),2.)));gl_FragColor.rgb*=min(1.,ck/max(cm,1e-3));if(CAP==2)gl_FragColor.rgb*=smoothstep(1.2,4.6,cd);}\n#endif\n';
 export async function loadChars(){const L=new GLTFLoader(),[a,h,d]=await Promise.all(['anims','hero','droid'].map(n=>L.loadAsync(window.ASSETS?.[n]||`assets/${n}.glb`)));
  for(const c of a.animations)LIB.clips[c.name]=c;LIB.hero=h.scene;LIB.droid=d.scene;LIB.hero.updateMatrixWorld(true);LIB.droid.updateMatrixWorld(true);dressHero()}
 const V=(x,y,z)=>new THREE.Vector3(x,y,z);
