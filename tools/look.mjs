@@ -1,0 +1,2 @@
+// 정해진 장면을 찍는다. ZS=구역들, OUT 폴더로
+import fs from 'fs';export default async({ev,shot,wait})=>{await ev('Math.random=(s=>()=>(s=s*16807%2147483647)/2147483647)(7)');await ev(fs.readFileSync('tools/bot.js','utf8'));for(const z of(process.env.ZS||'0,5,8').split(',')){await ev(`NN.ui.close();NN.hold=true;NN.g.start(${z});BOT(1,25,NN.g.c.len*.3);for(let i=0;i<8;i++)NN.step(1/60);NN.draw();NN.draw()`);await shot('k'+z)}}

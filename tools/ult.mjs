@@ -1,0 +1,2 @@
+// V 필살기가 실제로 피해를 주는지
+export default async({ev,wait})=>{console.log('필살기 전→후 적 체력, 처치, 남은 게이지',await ev(`(async()=>{NN.ui.close();NN.hold=true;NN.g.modes.tower(3);const g=NN.g;for(let i=0;i<200;i++){g.P.inv=1;NN.step(1/60)}g.P.ul=100;const n=()=>g.targets().reduce((a,f)=>a+f.hp,0)|0,h=n();dispatchEvent(new KeyboardEvent('keydown',{code:'KeyV',key:'v'}));for(let i=0;i<90;i++){g.P.inv=1;NN.step(1/60);await new Promise(r=>setTimeout(r,12))}return h+' → '+n()+', 처치 '+g.kills+', '+(g.P.ul|0)})()`))}
