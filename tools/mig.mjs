@@ -1,0 +1,3 @@
+// 구역 9개 시절 저장이 8개로 옮겨지는지
+export default async({ev,shot,wait})=>{const load=async o=>{await ev(`addEventListener('pagehide',()=>{localStorage.neonninja1=${JSON.stringify(JSON.stringify(o))}});location.reload()`);await wait(1500);for(let i=0;i<60&&!await ev('!!window.NN?.ready');i++)await wait(300);return ev('NN.ui.zones(0);JSON.stringify([NN.SV.v,NN.SV.lv,NN.SV.cl,NN.SV.best,NN.g.topZone(),document.body.innerText.match(/\\d\\. [가-힣]+ ?[가-힣]*/g).slice(0,10)])')};
+console.log('다 깬 저장',await load({lv:9,gold:50,cl:[1,1,1,1,1,1,2,3,1],best:{0:90,60:70,70:88,80:77}}));console.log('7까지 깸',await load({lv:9,gold:50,cl:[1,1,1,1,1,1,2],best:{60:70}}));console.log('다시 열기',await load({v:2,lv:9,gold:50,cl:[1,1,1,1,1,1,2,1],best:{70:77}}));await wait(300);await shot('mig')}

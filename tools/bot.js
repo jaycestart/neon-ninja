@@ -18,11 +18,11 @@ window.BOT=(skill=1,max=420,stopZ=1e9)=>{const g=NN.g,P=g.P,K=g.keys,dt=1/60,log
     if(nx?.ph&&cur.z1-p.z<Math.max(4,P.vel.z*.3)&&P.gr){const q=nx.ph,a=(g.wt+q.o+.45)%q.p;if(a>q.on-.35&&!(cur.ph&&cur.left<.5)){K.up=false;if(P.vel.z>3)K.down=true}}
    }
    for(const h of ah('vent',-2,26))if(!P.gr||(cur&&cur.z1-p.z<12))tx=h.x;
-   const so=g.c.B.filter(b=>b.kind=='solid'&&b.z1>p.z&&b.z0-p.z<22);if(so.length){const low=so.filter(b=>b.y0<p.y+3||b.y1<g.c.B[0].y1).sort((a,b)=>a.z0-b.z0)[0];if(g.Z.grav){const z0=Math.min(...so.map(b=>b.z0)),r=so.filter(b=>b.z0==z0),up=r.find(b=>b.y1-b.y0>20),dn=r.find(b=>b!==up),ty=(dn?dn.y1:up.y0-6)+1.1;if(p.y<ty+(P.vel.y<0?.8:0)&&P.vel.y<3&&dn){g.press('jump');hold=.2}}else for(const b of so)if(b.z0-p.z<Math.max(2.5,P.vel.z*.2)&&b.z0>p.z&&b.y1>p.y+.5&&b.y1-p.y<2.4){if(b.x1-b.x0<cur?.x1-cur?.x0-1)tx=b.x0>cur.x0+.5?cur.x0+1:cur.x1-1;if(P.gr)jump()}}
+   const so=g.c.B.filter(b=>b.kind=='solid'&&b.z1>p.z&&b.z0-p.z<22);if(so.length){const low=so.filter(b=>b.y0<p.y+3||b.y1<g.c.B[0].y1).sort((a,b)=>a.z0-b.z0)[0];if(g.Z.grav){const z0=Math.min(...so.map(b=>b.z0)),r=so.filter(b=>b.z0==z0),up=r.find(b=>b.y1-b.y0>20),dn=r.find(b=>b!==up),ty=(dn?dn.y1:up.y0-6)+1.1;if(p.y<ty+(P.vel.y<0?.8:0)&&P.vel.y<.8&&dn){g.press('jump');hold=.2}}else for(const b of so)if(b.z0-p.z<Math.max(2.5,P.vel.z*.2)&&b.z0>p.z&&b.y1>p.y+.5&&b.y1-p.y<2.4){if(b.x1-b.x0<cur?.x1-cur?.x0-1)tx=b.x0>cur.x0+.5?cur.x0+1:cur.x1-1;if(P.gr)jump()}}
    if(g.Z.glide&&!P.gr&&P.vel.y<1&&!P.wall&&!P.rail)hold=.1;
    if(!g.free3){const fx=p.x+P.vel.x*.13;if(fx<tx-.6)K.left=true;else if(fx>tx+.6)K.right=true}
    if(P.gr&&cur&&nx&&nx.z0-cur.z1>.5&&K.up&&cur.z1-p.z<Math.max(1.2,P.vel.z*.09))jump();
-   if(!P.gr&&!P.wall&&!P.rail&&P.vel.y<-3&&P.jumps<1&&!wl){const n=nx||cur;if(n&&!(nx?.ph&&!nx.off&&nx.z0-p.z<2.5&&p.y>nx.y1)&&!(cur&&p.y>cur.y0+70&&p.y<cur.y1+9&&p.z<cur.z1-2))jump()}
+   if(!P.gr&&!P.wall&&!P.rail&&P.vel.y<-3&&P.jumps<(g.Z.grav?1:3)&&!wl){const n=nx||cur;if(n&&!(nx?.ph&&!nx.off&&nx.z0-p.z<2.5&&p.y>nx.y1)&&!(cur&&p.y>cur.y0+70&&p.y<cur.y1+9&&p.z<cur.z1-2))jump()}
    if(P.wall){const o=walls.find(b=>b.x0>0!=P.wall.b.x0>0&&p.z>b.z0+2&&p.z<b.z1-8);if(o&&o.z0>P.wall.b.z0)jump()}
    const near=T.map(f=>[f.pos.distanceTo(p),f]).sort((a,b)=>a[0]-b[0])[0];if(near){const f=near[1],hit=T.some(f=>(f.st=='wind'&&f.tm<.2&&f.pos.distanceTo(p)<4)||(f.boss&&((f.st=='combo'&&f.n<4&&[.54,1.26,2,2.78][f.n]-f.t0<.18&&near[0]<6)||(f.st=='slash'&&f.t0>.5&&f.n<2))))||g.bolts.some(b=>!b.back&&b.p.distanceTo(p)<7);
     if(hit&&rnd()<skill*.5){if(g.bolts.length&&rnd()<.6)K.duck=true;else g.press('c')}else if(near[0]<15&&g.T>zT){zT=g.T+(skill>.6?.2:.42);g.press('z')}
