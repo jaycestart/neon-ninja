@@ -1,0 +1,8 @@
+export default async({ev,shot,wait})=>{await wait(400);await shot('0menu');
+await ev(`NN.hold=true;NN.ui.close();NN.g.start(0);window.K=(o,t,n=1/60)=>{Object.assign(NN.g.keys,o);for(let i=0;i<t/n;i++)NN.step(n)};window.J=k=>NN.g.press(k);window.I=()=>{const p=NN.g.P;return JSON.stringify({p:p.pos.toArray().map(v=>+v.toFixed(1)),v:p.vel.toArray().map(v=>+v.toFixed(1)),st:p.st,gr:p.gr,hp:p.hp,wall:!!p.wall,rail:!!p.rail})};window.TP=(x,y,z,vz=20)=>{const P=NN.g.P;P.pos.set(x,y,z);P.vel.set(0,0,vz);P.hp=100;P.gr=true;P.wall=P.rail=null;P.sprint=1;P.inv=0;NN.g.camP.copy(P.pos);NN.g.nin.ribbons.forEach(r=>r.fresh=true);for(const f of NN.g.foes)if(f.z<z-5)f.st='dead'};K({up:true},1.6);NN.draw()`);await shot('1run');
+await ev(`K({},.6);J('jump');NN.g.keys.jump=true;K({},.3);NN.draw()`);await shot('2jump');
+await ev(`TP(0,0,86);K({},.05);J('z');K({},.14);NN.draw()`);await shot('3slash');
+const z=await ev(`(()=>{const w=NN.g.c.B.find(b=>b.run);TP(1,w.y0+8,w.z0-9,24);J('jump');NN.g.keys.left=true;K({},.75);NN.g.keys.left=false;NN.draw();return I()})()`);console.log('wall',z);await shot('4wall');
+console.log('rail',await ev(`(()=>{const r=NN.g.c.R[0];TP(r[0].x,r[0].y-1.2,r[0].z-8,24);J('jump');K({},1.7);NN.draw();return I()})()`));await shot('5rail');
+console.log('arena',await ev(`(()=>{const f=NN.g.foes.find(f=>f.t=='heavy');TP(0,f.y,f.b.z0+3,5);K({up:false},1.6);NN.draw();return I()+NN.g.fight})()`));await shot('6arena');
+console.log('boss',await ev(`(()=>{const b=NN.g.c.boss;TP(0,b.y,b.z-20,5);K({},4.2);NN.draw();return I()+JSON.stringify([NN.g.boss?.st,NN.g.boss?.pos])})()`));await shot('7boss')}

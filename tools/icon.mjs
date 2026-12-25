@@ -1,0 +1,1 @@
+export default async({ev,shot,wait})=>{await wait(300);await ev(`NN.hold=true;document.querySelector('#menu').style.display='none';NN.step(.016);const q=NN.g.P.pos,c=NN.cam;c.fov=30;c.updateProjectionMatrix();c.position.set(q.x+.15,q.y+1.35,q.z-2.3);c.lookAt(q.x+.02,q.y+1.36,q.z);NN.draw()`);await wait(200);await shot('icon')}

@@ -1,0 +1,14 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>네온 닌자</title><link rel="icon" href="icon-512.png"><meta name="description" content="벽을 달리고 적을 번개처럼 베는 초고속 3D 닌자 액션. 구역 6개, 보스 6마리."><meta property="og:title" content="네온 닌자"><meta property="og:description" content="벽을 달리고 적을 번개처럼 베는 초고속 3D 닌자 액션"><meta property="og:image" content="https://jaycestart.github.io/playverse/neon-ninja.jpg"><link rel="stylesheet" href="src/style.css">
+<script type="importmap">{"imports":{"three":"./vendor/build/three.module.js","three/addons/":"./vendor/jsm/"}}</script></head>
+<body><canvas id="cv"></canvas>
+<div id="hud" hidden>
+ <div class="tl"><div class="lv"><b id="lv">1</b><i id="xp"></i></div><div class="bars"><div class="bar hp"><i id="hp"></i><span id="hpt"></span></div><div class="bar en"><i id="en"></i></div></div></div>
+ <div class="tr"><div id="gold"></div><div id="tm"></div></div>
+ <div class="prog"><i id="pg"></i></div>
+ <div id="boss" hidden><b>쇼군 제로</b><div class="bar"><i id="bh"></i></div><div class="bar post"><i id="bp"></i></div></div>
+ <div id="combo"><b></b><span>콤보</span></div>
+ <div id="skills"></div><div class="spd"><b id="sp">0</b><span>km/h</span></div>
+ <div id="tip"></div><div id="note"></div><div id="ban"><b></b><span></span></div><div id="pops"></div>
+</div>
+<div id="menu"></div><div id="flash"></div><div id="load"><b>네온 닌자</b><span id="ld">도시를 불러오는 중</span></div>
+<script type="module" src="src/main.js"></script></body></html>

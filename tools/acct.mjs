@@ -1,0 +1,8 @@
+// 게임 안 로그인 창의 글자 입력, 계정 기록 올리기·불러오기·로그아웃을 가짜 계정으로 확인한다
+export default async({ev,wait,cmd,shot})=>{const V={Enter:13,Escape:27},k=(type,code,text)=>cmd('Input.dispatchKeyEvent',{type,code,key:text||code,text,windowsVirtualKeyCode:V[code]||code.charCodeAt(3)}),tap=async(c,t)=>{await k('keyDown',c,t);await wait(40);await k('keyUp',c,t);await wait(40)};
+await wait(1200);await ev('NN.ui.title(4)');await tap('Enter');await wait(600);for(const c of'wasdqefc')await tap('Key'+c.toUpperCase(),c);console.log('로그인 창 글자',await ev('document.activeElement.value'));await shot('login');await tap('Escape');await wait(200);console.log('닫힘',await ev('!PV.isOpen&&NN.ui.atTitle'));
+await cmd('Page.addScriptToEvaluateOnNewDocument',{source:`window.T=0;window.PV={user:{uid:'u',id:'tester'},on(f){this.f=f;setTimeout(f)},sync(k,o){window.O=o;return{touch(){T++}}},open:async()=>{}}`});
+await ev(`localStorage.neonninja1=JSON.stringify({...NN.SV,gold:50});location.reload()`);await wait(1500);for(let i=0;i<40&&!await ev('!!window.O');i++)await wait(200);await wait(300);
+console.log('메뉴 계정 칸',await ev(`document.querySelector('#menu [data-k="4"]').innerText`));await ev('NN.save()');console.log('안 바뀌면 안 올림',await ev('T'));await ev('NN.SV.gold+=10;NN.save()');console.log('바뀌면 올림',await ev('T'));
+console.log('불러오기',await ev(`(()=>{const m=NN.SV.opt.m=.3;O.set({lv:7,xp:5,gold:999,sword:2,own:{s:[0,1,2],a:[0]},cl:[3,1,0,0,0,0]});return JSON.stringify([NN.SV.lv,NN.SV.gold,NN.SV.opt.m,O.get().opt===undefined,O.sum(O.get()),T,document.querySelector('#menu').innerText.includes('999')])})()`));
+await ev('NN.ui.zones()');await ev('O.reset()');console.log('로그아웃 비움',await ev('JSON.stringify([NN.SV.lv,NN.SV.gold,NN.SV.cl])'));await ev('NN.g.start(0);NN.SV.gold')}
