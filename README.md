@@ -7,3 +7,5 @@
 - 모델 다시 뽑기: `node tools/pack.mjs` (`downloads/` 필요)
 - 시험: `SK=1 D=0 Z=0 ZE=16 node tools/shot.mjs tools/run.mjs 출력폴더 play.html` (봇 실력·난이도·시작/끝 구역), `HEAD=1 ... tools/fps.mjs` (프레임), `tools/s1~s3.mjs` (화면)
 - 캐릭터·동작: Quaternius (CC0) — Universal Animation Library 1·2, Universal Base Characters. three.js: MIT (`vendor/THREE-LICENSE`)
+- 새 시험(페이지는 `"index.html?dbg"`): `tools/gear.mjs` (무기·스킬·적 하나씩), `P=mig,scroll|bounty|vari|day ... tools/quest.mjs` (옛 저장·두루마리·현상금·변형·오늘의 도전), `VW=844 VH=390 ... tools/touch.mjs` (진짜 터치로 1구역 완주, `SHOT=1` 이면 메뉴 화면 전부), `NB=1 ... tools/run.mjs` (장비 없이 깨지는지) `tools/holdkey.mjs` 는 진짜 키 입력으로 누른 채 카드를 골라도 계속 달리는지 본다.
+- 숫자는 한곳에: 무기·스킬·장신구·옷은 `src/gear.js`, 새 적과 중간 보스는 `src/foes2.js`, 별 조건·두루마리·대화·현상금·변형·오늘의 도전은 `src/quests.js`, 터치는 `src/touch.js`
