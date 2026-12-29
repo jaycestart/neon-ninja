@@ -48,3 +48,5 @@ export const ZONES=[
 {n:'별의 제단',d:'모든 여정이 끝나는 우주',seaY:60,fd:20,sty:16,bd:0x241c44,fl:1,fog:0x0a0820,sky:[[.008,.004,.03],[.04,.015,.1],[.16,.05,.26]],moon:[1.8,1.2,2,.13],mp:[0,.35,1],star:2,cl:[.2,.08,.36],au:.7,ca:[.75,.6,1],cb:[1,.75,.35],slab:0x2c2458,hemi:[0xc0b0ff,0x4a2050,1.25],sun:[0xf0e0ff,2.7],pv:[0,-1.6,-5],pc:[.8,.8,1],sea:null,
  boss:{n:'성운룡 아스트라',s:'별을 삼키고 태어난 마지막 용',k:'dragon',c:0xb080ff,m:0x3c3c7c,m2:0x7a3aa0,g2:0xffe8a0,z:4,hp:34000,near:['breath','spiral','tent','pull'],far:['rain','breath','charge','swords','beam']},
  seg:[['start'],['holes',130],['gate',60,26,'sin:-6:.45 sin:6:.45 heavy:0:.6 drone:-4:.8 drone:4:.8'],['drops',110,'sin:0:.7'],['wheel',6],['rail',200,20,18,20],['gate',64,28,'heavy:-7:.5 heavy:7:.5 sin:-3:.4 sin:3:.4 gun:-8:.88 gun:8:.88'],['holes',170,'gun:0:.95'],['phase',9],['sweep',7],['gate',72,32,'heavy:-8:.45 heavy:0:.55 heavy:8:.45 sin:-5:.7 sin:5:.7 drone:-9:.85 drone:9:.85 gun:0:.92'],['holes',150],['rail',220,-12,20,22]]}];
+// 균열처럼 그때그때 만든 구역. 있으면 번호 대신 이것을 쓴다
+export const OV={z:null},zoneOf=i=>OV.z||ZONES[i];
